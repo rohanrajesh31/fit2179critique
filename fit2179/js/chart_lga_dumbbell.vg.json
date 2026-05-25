@@ -1,0 +1,116 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 240,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 10,
+      "titleFontSize": 11,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/lga_dumbbell.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.5,
+        "color": "#d4cfc4"
+      },
+      "encoding": {
+        "x": {
+          "field": "arrivals",
+          "type": "quantitative",
+          "title": "Arrivals",
+          "axis": {
+            "format": "~s"
+          }
+        },
+        "y": {
+          "field": "lga",
+          "type": "nominal",
+          "sort": {
+            "field": "arrivals",
+            "op": "max",
+            "order": "descending"
+          },
+          "axis": {
+            "title": null,
+            "labelFontSize": 10
+          }
+        },
+        "detail": {
+          "field": "lga"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 80
+      },
+      "encoding": {
+        "x": {
+          "field": "arrivals",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "lga",
+          "type": "nominal",
+          "sort": {
+            "field": "arrivals",
+            "op": "max",
+            "order": "descending"
+          }
+        },
+        "color": {
+          "field": "year",
+          "scale": {
+            "domain": [
+              "2021-22",
+              "2024-25"
+            ],
+            "range": [
+              "#d4cfc4",
+              "#2c5f8a"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top-right"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "lga",
+            "title": "LGA"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "arrivals",
+            "title": "Arrivals",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ]
+}

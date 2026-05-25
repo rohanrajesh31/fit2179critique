@@ -1,0 +1,111 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 300,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/shortterm_annual.csv"
+  },
+  "params": [
+    {
+      "name": "reasonHover",
+      "select": {
+        "type": "point",
+        "fields": [
+          "reason"
+        ]
+      },
+      "bind": "legend"
+    }
+  ],
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2.5,
+    "point": {
+      "size": 30,
+      "filled": true
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "axis": {
+        "title": "Year",
+        "labelAngle": 0
+      }
+    },
+    "y": {
+      "field": "visitors",
+      "type": "quantitative",
+      "title": "Short-term visitors",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "reason",
+      "scale": {
+        "domain": [
+          "Holiday",
+          "Visiting friends/relatives",
+          "Business",
+          "Education",
+          "Employment"
+        ],
+        "range": [
+          "#2c5f8a",
+          "#1a6b6e",
+          "#c8922a",
+          "#7c3aed",
+          "#c0392b"
+        ]
+      },
+      "legend": {
+        "title": "Reason for visit",
+        "orient": "top-left",
+        "labelLimit": 200
+      }
+    },
+    "opacity": {
+      "condition": {
+        "param": "reasonHover",
+        "value": 1
+      },
+      "value": 0.15
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "reason",
+        "title": "Reason"
+      },
+      {
+        "field": "visitors",
+        "title": "Visitors",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

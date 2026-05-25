@@ -1,0 +1,196 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 320,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4",
+      "tickColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/nom_annual.csv"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "nominal",
+      "axis": {
+        "labelAngle": -40,
+        "title": "Financial year",
+        "labelFontSize": 10
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "metric",
+        "title": "Series"
+      },
+      {
+        "field": "value",
+        "title": "Count",
+        "format": ",.0f"
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "color": "#e5e0d5",
+        "size": 1
+      },
+      "data": {
+        "values": [
+          {
+            "year": "2020-21"
+          }
+        ]
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.metric !== 'Net migration'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": "People",
+          "axis": {
+            "format": "~s"
+          }
+        },
+        "color": {
+          "field": "metric",
+          "scale": {
+            "domain": [
+              "Arrivals",
+              "Departures"
+            ],
+            "range": [
+              "#2c5f8a",
+              "#c8922a"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top-left"
+          }
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.metric === 'Net migration'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "opacity": 0.35
+      },
+      "encoding": {
+        "y": {
+          "field": "value",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.value < 0",
+            "value": "#c0392b"
+          },
+          "value": "#2a9da2"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "year": "2020-21",
+            "label": "\u2b07 COVID closes borders"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "dx": 4,
+        "dy": -130,
+        "align": "left",
+        "fontSize": 10.5,
+        "color": "#c0392b",
+        "fontWeight": "600"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "nominal"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "year": "2022-23",
+            "label": "\u2191 Record NOM: 538,340"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "dx": -2,
+        "dy": -145,
+        "align": "center",
+        "fontSize": 10.5,
+        "color": "#1a6b6e",
+        "fontWeight": "600"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "nominal"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

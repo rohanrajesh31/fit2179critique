@@ -1,0 +1,132 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Overseas Migrant Arrivals by State & Territory",
+    "subtitle": "Select a year using the dropdown. Hover over each state for exact figures.",
+    "font": "DM Sans",
+    "fontSize": 14,
+    "fontWeight": "bold",
+    "subtitleFont": "DM Sans",
+    "subtitleFontSize": 12,
+    "subtitleColor": "#6b7280",
+    "anchor": "start"
+  },
+  "width": 700,
+  "height": 420,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "view": { "stroke": "transparent" },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "params": [
+    {
+      "name": "year_select",
+      "value": "arrivals_2425",
+      "bind": {
+        "input": "select",
+        "name": "Select year: ",
+        "options": [
+          "arrivals_2122",
+          "arrivals_2223",
+          "arrivals_2324",
+          "arrivals_2425"
+        ],
+        "labels": [
+          "2021–22 (border reopening)",
+          "2022–23 (record surge)",
+          "2023–24",
+          "2024–25 (latest)"
+        ]
+      }
+    }
+  ],
+  "projection": {
+    "type": "mercator",
+    "center": [134, -28],
+    "scale": 700
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "js/aus_states.topojson",
+        "format": { "type": "topojson", "feature": "states" }
+      },
+      "transform": [
+        {
+          "lookup": "properties.STATE_NAME",
+          "from": {
+            "data": { "url": "data/state_arrivals.csv" },
+            "key": "state_name",
+            "fields": [
+              "arrivals_2122",
+              "arrivals_2223",
+              "arrivals_2324",
+              "arrivals_2425"
+            ]
+          }
+        },
+        {
+          "calculate": "{'arrivals_2122': datum.arrivals_2122, 'arrivals_2223': datum.arrivals_2223, 'arrivals_2324': datum.arrivals_2324, 'arrivals_2425': datum.arrivals_2425}[year_select]",
+          "as": "selected_arrivals"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "color": {
+          "field": "selected_arrivals",
+          "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [10000, 30000, 80000, 150000],
+            "range": ["#dbeafe", "#93c5fd", "#3b82f6", "#1e3a5f", "#0c1f3a"]
+          },
+          "legend": {
+            "title": "Arrivals",
+            "format": ",.0f",
+            "orient": "bottom-right"
+          }
+        },
+        "tooltip": [
+          { "field": "properties.STATE_NAME", "title": "State / Territory" },
+          { "field": "selected_arrivals", "title": "Overseas arrivals", "format": ",.0f" }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          { "state": "New South Wales",      "lon": 146.5, "lat": -32.5 },
+          { "state": "Victoria",             "lon": 144.5, "lat": -37.0 },
+          { "state": "Queensland",           "lon": 145.0, "lat": -22.5 },
+          { "state": "South Australia",      "lon": 135.5, "lat": -30.5 },
+          { "state": "Western Australia",    "lon": 122.0, "lat": -25.5 },
+          { "state": "Tasmania",             "lon": 146.5, "lat": -42.2 },
+          { "state": "Northern Territory",   "lon": 133.5, "lat": -20.0 },
+          { "state": "ACT",                  "lon": 149.1, "lat": -35.5 }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "fontSize": 10,
+        "fontWeight": "600",
+        "color": "#ffffff",
+        "font": "DM Sans"
+      },
+      "encoding": {
+        "longitude": { "field": "lon", "type": "quantitative" },
+        "latitude":  { "field": "lat", "type": "quantitative" },
+        "text":      { "field": "state" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 240,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 10,
+      "titleFontSize": 11,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/state_nom_compare.csv"
+  },
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "x": {
+      "field": "state",
+      "type": "nominal",
+      "axis": {
+        "title": null
+      }
+    },
+    "y": {
+      "field": "nom",
+      "type": "quantitative",
+      "title": "Net overseas migration",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "year",
+      "scale": {
+        "domain": [
+          "2021-22",
+          "2024-25"
+        ],
+        "range": [
+          "#d4cfc4",
+          "#1a6b6e"
+        ]
+      },
+      "legend": {
+        "title": "Year",
+        "orient": "top-right"
+      }
+    },
+    "xOffset": {
+      "field": "year"
+    },
+    "tooltip": [
+      {
+        "field": "state",
+        "title": "State"
+      },
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "nom",
+        "title": "NOM",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

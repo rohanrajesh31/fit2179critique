@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 220,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 10,
+      "titleFontSize": 11,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/visa_compare.csv"
+  },
+  "mark": {
+    "type": "bar"
+  },
+  "encoding": {
+    "y": {
+      "field": "visa_type",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+        "title": null,
+        "labelFontSize": 10
+      }
+    },
+    "x": {
+      "field": "arrivals",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "year",
+      "scale": {
+        "domain": [
+          "2018-19",
+          "2022-23",
+          "2023-24",
+          "2024-25"
+        ],
+        "range": [
+          "#9ca3af",
+          "#2c5f8a",
+          "#c8922a",
+          "#1a6b6e"
+        ]
+      },
+      "legend": {
+        "title": "Year",
+        "orient": "bottom-right"
+      }
+    },
+    "xOffset": {
+      "field": "year"
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "visa_type",
+        "title": "Visa type"
+      },
+      {
+        "field": "arrivals",
+        "title": "Arrivals",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

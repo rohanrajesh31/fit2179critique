@@ -1,0 +1,144 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 280,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 9,
+      "titleFontSize": 11,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/state_timeseries.csv"
+  },
+  "params": [
+    {
+      "name": "stateSelect",
+      "value": "Victoria",
+      "bind": {
+        "input": "select",
+        "name": "Highlight state: ",
+        "options": [
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "Western Australia",
+          "South Australia"
+        ]
+      }
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.5,
+        "opacity": 0.3
+      },
+      "transform": [
+        {
+          "filter": "datum.state !== stateSelect"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "nominal",
+          "axis": {
+            "labelAngle": -40,
+            "title": null,
+            "labelFontSize": 9
+          }
+        },
+        "y": {
+          "field": "arrivals",
+          "type": "quantitative",
+          "title": "Arrivals",
+          "axis": {
+            "format": "~s"
+          }
+        },
+        "color": {
+          "value": "#9ca3af"
+        },
+        "detail": {
+          "field": "state",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "line",
+        "strokeWidth": 3,
+        "point": {
+          "size": 40,
+          "filled": true
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.state === stateSelect"
+        }
+      ],
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "nominal"
+        },
+        "y": {
+          "field": "arrivals",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "state",
+          "scale": {
+            "domain": [
+              "New South Wales",
+              "Victoria",
+              "Queensland",
+              "Western Australia",
+              "South Australia"
+            ],
+            "range": [
+              "#1e3a5f",
+              "#c8922a",
+              "#1a6b6e",
+              "#7c3aed",
+              "#c0392b"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "arrivals",
+            "title": "Arrivals",
+            "format": ",.0f"
+          }
+        ]
+      }
+    }
+  ]
+}

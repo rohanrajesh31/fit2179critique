@@ -1,0 +1,91 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 360,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/lga_top15.csv"
+  },
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopRight": 3,
+    "cornerRadiusBottomRight": 3
+  },
+  "encoding": {
+    "y": {
+      "field": "lga",
+      "type": "nominal",
+      "sort": "-x",
+      "axis": {
+        "title": null,
+        "labelFontSize": 11
+      }
+    },
+    "x": {
+      "field": "arrivals",
+      "type": "quantitative",
+      "title": "Overseas arrivals 2024\u201325",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "state",
+      "scale": {
+        "domain": [
+          "New South Wales",
+          "Victoria",
+          "Queensland",
+          "Western Australia",
+          "South Australia",
+          "Australian Capital Territory"
+        ],
+        "range": [
+          "#1e3a5f",
+          "#c8922a",
+          "#1a6b6e",
+          "#7c3aed",
+          "#c0392b",
+          "#2a9da2"
+        ]
+      },
+      "legend": {
+        "title": "State",
+        "orient": "bottom-right"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "lga",
+        "title": "LGA"
+      },
+      {
+        "field": "state",
+        "title": "State"
+      },
+      {
+        "field": "arrivals",
+        "title": "Overseas arrivals",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

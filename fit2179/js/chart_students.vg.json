@@ -1,0 +1,88 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 220,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 9,
+      "titleFontSize": 11,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/student_visas.csv"
+  },
+  "mark": {
+    "type": "line",
+    "strokeWidth": 2,
+    "point": {
+      "size": 30,
+      "filled": true
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "nominal",
+      "axis": {
+        "labelAngle": -40,
+        "title": null,
+        "labelFontSize": 9
+      }
+    },
+    "y": {
+      "field": "students",
+      "type": "quantitative",
+      "title": "Students",
+      "axis": {
+        "format": "~s"
+      }
+    },
+    "color": {
+      "field": "type",
+      "scale": {
+        "domain": [
+          "Higher Education",
+          "VET",
+          "Other Student"
+        ],
+        "range": [
+          "#1e3a5f",
+          "#c8922a",
+          "#2a9da2"
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top-left"
+      }
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "type",
+        "title": "Type"
+      },
+      {
+        "field": "students",
+        "title": "Students",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

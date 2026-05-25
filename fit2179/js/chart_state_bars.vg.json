@@ -1,0 +1,118 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 260,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/state_bar.csv"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopRight": 3,
+        "cornerRadiusBottomRight": 3
+      },
+      "encoding": {
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": "-x",
+          "axis": {
+            "title": null,
+            "labelFontSize": 11
+          }
+        },
+        "x": {
+          "field": "arrivals",
+          "type": "quantitative",
+          "title": "Overseas migrant arrivals (2024\u201325)",
+          "axis": {
+            "format": "~s"
+          }
+        },
+        "color": {
+          "field": "state",
+          "scale": {
+            "domain": [
+              "New South Wales",
+              "Victoria",
+              "Queensland",
+              "Western Australia",
+              "South Australia",
+              "Australian Capital Territory",
+              "Northern Territory",
+              "Tasmania"
+            ],
+            "range": [
+              "#1e3a5f",
+              "#c8922a",
+              "#1a6b6e",
+              "#7c3aed",
+              "#c0392b",
+              "#2a9da2",
+              "#6b7280",
+              "#059669"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State / Territory"
+          },
+          {
+            "field": "arrivals",
+            "title": "Arrivals 2024\u201325",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "fontSize": 10.5
+      },
+      "encoding": {
+        "y": {
+          "field": "state",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "arrivals",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "arrivals",
+          "format": ",.0f"
+        },
+        "color": {
+          "value": "#444"
+        }
+      }
+    }
+  ]
+}

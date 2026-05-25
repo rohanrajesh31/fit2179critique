@@ -1,0 +1,111 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "width": "container",
+  "height": 340,
+  "background": "#ffffff",
+  "config": {
+    "font": "DM Sans",
+    "axis": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans",
+      "labelFontSize": 11,
+      "titleFontSize": 12,
+      "gridColor": "#f0ece4",
+      "domainColor": "#d4cfc4"
+    },
+    "legend": {
+      "labelFont": "DM Sans",
+      "titleFont": "DM Sans"
+    },
+    "view": {
+      "stroke": "transparent"
+    }
+  },
+  "data": {
+    "url": "data/arrivals_by_visa.csv"
+  },
+  "mark": {
+    "type": "area",
+    "opacity": 0.88
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "nominal",
+      "axis": {
+        "labelAngle": -40,
+        "title": "Financial year",
+        "labelFontSize": 10
+      }
+    },
+    "y": {
+      "aggregate": "sum",
+      "field": "arrivals",
+      "type": "quantitative",
+      "title": "Arrivals",
+      "axis": {
+        "format": "~s"
+      },
+      "stack": "zero"
+    },
+    "color": {
+      "field": "visa_type",
+      "type": "nominal",
+      "sort": [
+        "Student",
+        "Skilled (temporary)",
+        "Working holiday",
+        "Family",
+        "Skilled (permanent)",
+        "Humanitarian",
+        "New Zealand Citizens",
+        "Australian Citizens Returning"
+      ],
+      "scale": {
+        "domain": [
+          "Student",
+          "Skilled (temporary)",
+          "Working holiday",
+          "Family",
+          "Skilled (permanent)",
+          "Humanitarian",
+          "New Zealand Citizens",
+          "Australian Citizens Returning"
+        ],
+        "range": [
+          "#1e3a5f",
+          "#2c5f8a",
+          "#3a8fa0",
+          "#c8922a",
+          "#e8b85a",
+          "#7c3aed",
+          "#c0392b",
+          "#9ca3af"
+        ]
+      },
+      "legend": {
+        "title": "Visa category",
+        "orient": "right",
+        "labelLimit": 180
+      }
+    },
+    "order": {
+      "field": "visa_type"
+    },
+    "tooltip": [
+      {
+        "field": "year",
+        "title": "Year"
+      },
+      {
+        "field": "visa_type",
+        "title": "Visa type"
+      },
+      {
+        "field": "arrivals",
+        "title": "Arrivals",
+        "format": ",.0f"
+      }
+    ]
+  }
+}

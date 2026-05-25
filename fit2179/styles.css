@@ -1,0 +1,152 @@
+/* ── FIT2179 Data Visualisation 2 — styles.css ─────────────────────────────── */
+
+:root {
+  --ink: #0d1117;
+  --paper: #faf8f4;
+  --cream: #f2ede3;
+  --gold: #c8922a;
+  --gold-light: #e8b85a;
+  --red: #c0392b;
+  --teal: #1a6b6e;
+  --teal-light: #2a9da2;
+  --blue: #1e3a5f;
+  --blue-mid: #2c5f8a;
+  --muted: #6b7280;
+  --rule: #d4cfc4;
+  --col: clamp(580px, 72vw, 900px);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--blue);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.masthead::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg, transparent, transparent 40px,
+    rgba(255,255,255,0.025) 40px, rgba(255,255,255,0.025) 41px
+  );
+  pointer-events: none;
+}
+.masthead-inner {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 64px 24px 52px;
+  position: relative;
+  z-index: 1;
+}
+.issue-line {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+}
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 6vw, 72px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.masthead h1 em { font-style: italic; color: var(--gold-light); }
+.masthead-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.8);
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+.masthead-rule { width: 60px; height: 3px; background: var(--gold); margin-bottom: 28px; }
+
+/* ── STAT BAND ── */
+.stat-band { background: var(--gold); color: var(--ink); }
+.stat-band-inner {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-item {
+  padding: 28px 20px;
+  border-right: 1px solid rgba(0,0,0,0.15);
+  text-align: center;
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+  display: block;
+}
+.stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(0,0,0,0.6); }
+.stat-neg { color: var(--red); }
+
+/* ── MAIN CONTENT ── */
+.page { max-width: var(--col); margin: 0 auto; padding: 0 24px; }
+
+/* ── SECTIONS ── */
+section { padding: 64px 0 32px; border-top: 1px solid var(--rule); }
+section:first-of-type { border-top: none; }
+
+.section-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.section-heading { font-family: 'Playfair Display', serif; font-size: clamp(24px, 4vw, 38px); font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+.section-intro { font-size: 15.5px; color: #3a3a3a; max-width: 680px; margin-bottom: 36px; line-height: 1.7; }
+
+/* ── CHART CONTAINERS ── */
+.chart-wrap { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 24px 20px 16px; margin-bottom: 24px; overflow: hidden; }
+.chart-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.chart-subtitle { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.4; }
+.chart-source { font-size: 11px; color: var(--muted); margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
+
+/* ── TWO COLUMN ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+/* ── CALLOUT ── */
+.callout { background: var(--cream); border-left: 4px solid var(--teal); padding: 18px 22px; margin: 24px 0; font-size: 14.5px; line-height: 1.65; }
+.callout strong { color: var(--teal); }
+
+/* ── PULL QUOTE ── */
+.pull-quote { border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); padding: 28px 0; margin: 40px 0; text-align: center; }
+.pull-quote p { font-family: 'Playfair Display', serif; font-size: clamp(18px, 3vw, 26px); font-style: italic; line-height: 1.45; color: var(--blue); max-width: 640px; margin: 0 auto; }
+
+/* ── MAP HIGHLIGHT BAND ── */
+.map-band { background: var(--cream); padding: 32px 0; margin: 0 -24px 24px; }
+.map-band .page { padding: 0 24px; }
+
+/* ── VEGA ── */
+.vega-embed { width: 100%; }
+.vega-embed canvas, .vega-embed svg { max-width: 100%; }
+
+/* ── FOOTER ── */
+footer { background: var(--ink); color: rgba(255,255,255,0.6); padding: 40px 24px; margin-top: 80px; font-size: 12px; line-height: 1.8; }
+footer .footer-inner { max-width: var(--col); margin: 0 auto; }
+footer strong { color: rgba(255,255,255,0.9); }
+footer a { color: var(--gold-light); text-decoration: none; }
+
+@media (max-width: 600px) {
+  .two-col { grid-template-columns: 1fr; }
+  .stat-band-inner { grid-template-columns: repeat(2, 1fr); }
+  .stat-item:nth-child(2) { border-right: none; }
+}
